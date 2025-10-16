@@ -1,0 +1,126 @@
+
+
+
+
+
+
+html{
+    cursor: url(../img/Charge_1.png) 30 30, auto;
+}
+
+
+
+body{
+    background-image: url('../img/War2.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+
+
+.mosquito1{
+    width: 50px;
+    height: 50px;
+}
+.mosquito2{
+    width: 70px;
+    height: 70px;
+}
+.mosquito3{
+    width: 90px;
+    height: 90px;
+}
+.ladoA{
+   transform: scaleX(1);
+}
+.ladoB{
+transform: scaleX(-1);
+}
+.painel{
+    position: absolute;
+    width: 190%;
+    padding: 10px;
+    left: 0;
+    bottom: 0px;
+    border-top: solid white;
+    background-color: aliceblue;
+    opacity: 0.7;
+}
+.vida{
+    float: left;
+
+}
+.cronometro{
+    float: left;
+    font-size: 20px;
+    font-weight: bold;
+
+}
+   
+.explosao {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-image: url('../img/Explosion_4.png'); /* sua imagem de explosão */
+    background-size: cover;
+    pointer-events: none; /* para não atrapalhar o clique */
+    animation: estourar 0.5s forwards;
+}
+
+@keyframes estourar {
+    0% {
+        transform: scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/*Perfil*/
+
+.perfil {
+    width: 200px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.foto-perfil {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffd700;
+    margin-bottom: 10px;
+}
+
+.nome-usuario {
+    margin: 5px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.info-usuario {
+    font-size: 14px;
+    color: #555;
+}
+
+
+.cronometro{
+    float: left ;
+    font-size:  18px  ;
+    font-weight: bold ;
+    line-height: 25px ;
+}
+
+
+

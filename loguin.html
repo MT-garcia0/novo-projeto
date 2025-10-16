@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loguin </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="./css/style.css">
+    </head>
+    <body>
+    <center>
+
+        <div class="container" id="telaLogin">
+            <h2>Login</h2>
+            <input type="text" id="usuario" placeholder="Usuário">
+            <input type="password" id="senha" placeholder="Senha">
+            <button onclick="login()">Entrar</button>
+        </div>
+    
+        
+    
+        <script>
+            let acertos = 0;
+    
+            function login() {
+                const user = document.getElementById('usuario').value;
+                const pass = document.getElementById('senha').value;
+    
+                // Login simples (poderia vir de um banco de dados)
+                if (user === "ai" && pass === "123") {
+                    localStorage.setItem("usuarioLogado", user);
+                    document.getElementById('bemVindo').innerText = `Bem-vindo, ${user}!`;
+                    document.getElementById('telaLogin').style.display = "none";
+                    document.getElementById('telaJogo').style.display = "block";
+                } else {
+                    alert("Usuário ou senha incorretos!");
+                }
+            }
+            function sair() {
+                localStorage.removeItem("usuarioLogado");
+                document.getElementById('telaJogo').style.display = "none";
+                document.getElementById('telaLogin').style.display = "block";
+                acertos = 0;
+                document.getElementById('acertos').innerText = "Acertos: 0";
+            }
+    
+            // Verifica se já está logado
+            window.onload = function() {
+                const logado = localStorage.getItem("usuarioLogado");
+                if (logado) {
+                    document.getElementById('bemVindo').innerText = `Bem-vindo, ${logado}!`;
+                    document.getElementById('telaLogin').style.display = "none";
+                    document.getElementById('telaJogo').style.display = "block";
+                }
+            }
+        </script>
+
+
+    </center>
+       <center>
+        <button type="button" onclick="window.location.href = 'index.html'">iniciar</button>
+       </center>
+        
+    </div>
+    </body>
+
+    </html>
+    
